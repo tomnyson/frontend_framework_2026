@@ -9,6 +9,64 @@
       "createdAt": "2026-11-19T08:45:40.099Z"
     }
   ],
+  "carts": [
+    {
+      "productId": "SP001",
+      "name": "Điện Thoại Thông Minh X1",
+      "price": 12500000,
+      "image": "https://picsum.photos/400/400?random=1",
+      "quantity": 5,
+      "id": "y4i8dLvpLiA"
+    },
+    {
+      "productId": "SP005",
+      "name": "Đồng Hồ Thông Minh Sport Fit",
+      "price": 1200000,
+      "image": "https://picsum.photos/400/400?random=5",
+      "quantity": 2,
+      "id": "--Yc9ttG2Nw"
+    },
+    {
+      "productId": "SP007",
+      "name": "Bàn Phím Cơ Gaming RGB",
+      "price": 950000,
+      "image": "https://picsum.photos/400/400?random=7",
+      "quantity": 2,
+      "id": "W2OkI232XM4"
+    },
+    {
+      "productId": "SP003",
+      "name": "Balo Du Lịch Chống Nước",
+      "price": 450000,
+      "image": "https://picsum.photos/400/400?random=3",
+      "quantity": 1,
+      "id": "ImAtpJ43Hig"
+    },
+    {
+      "productId": "SP006",
+      "name": "Sạc Dự Phòng 20000mAh",
+      "price": 350000,
+      "image": "https://picsum.photos/400/400?random=6",
+      "quantity": 1,
+      "id": "HKpEyRgawRw"
+    },
+    {
+      "productId": "SP010",
+      "name": "Bình Giữ Nhiệt Inox 304 500ml",
+      "price": 180000,
+      "image": "https://picsum.photos/400/400?random=10",
+      "quantity": 1,
+      "id": "eRaFH93P3rs"
+    },
+    {
+      "productId": "SP008",
+      "name": "Chuột Không Dây Silent",
+      "price": 150000,
+      "image": "https://picsum.photos/400/400?random=8",
+      "quantity": 1,
+      "id": "Diyxk_CM45g"
+    }
+  ],
   "products": [
     {
       "id": "SP001",

@@ -1,205 +1,188 @@
 <script setup>
-import { ref, onMounted, reactive } from 'vue';
-import apiService from '../api/api.js';
-const isLoading = ref(false);
-const products = ref([]);
-const product=reactive({
-  id: '',
-  ten: '',
-  mo_ta: '',
-  hinh_anh: '',
-  gia: 0,
-  ton_kho: 0
-});
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import apiService, { getApiErrorMessage } from '../api/api.js'
+import { useCartStore } from '../store/store.js'
+import { useAuthStore } from '../store/auth.js'
+import ProductCard from './ProductCard.vue'
+import ProductForm from './ProductForm.vue'
 
+const SKELETON_COUNT = 8
+const TOAST_MS = 2800
 
-onMounted(() => {
-  // Fetch products when component is mounted
-  console.log('Fetching products...');
-  fetchProducts();
-});
+const cartStore = useCartStore()
+const authStore = useAuthStore()
+
+const products = ref([])
+const isLoading = ref(false)
+const loadError = ref(null)
+
+const isFormOpen = ref(false)
+const editingProduct = ref(null) // null = thêm mới
+const isSaving = ref(false)
+const formRef = ref(null)
+
+const addingId = ref(null)
+const toast = ref(null) // { text, type }
+let toastTimer = null
+
+const showToast = (text, type = 'info') => {
+  clearTimeout(toastTimer)
+  toast.value = { text, type }
+  toastTimer = setTimeout(() => (toast.value = null), TOAST_MS)
+}
+onBeforeUnmount(() => clearTimeout(toastTimer))
 
 const fetchProducts = async () => {
-  isLoading.value = true;
+  isLoading.value = true
+  loadError.value = null
   try {
-    const response = await apiService.get('products?_sort=-gia');
-    products.value = response.data;
-    console.log('Products fetched:', products.value);
+    const response = await apiService.get('products?_sort=-gia')
+    products.value = Array.isArray(response.data) ? response.data : []
   } catch (error) {
-    console.error('Error fetching products:', error);
+    loadError.value = 'Không tải được danh sách sản phẩm. Kiểm tra server rồi thử lại.'
+    console.error('Error fetching products:', error)
   } finally {
-    isLoading.value = false;
-  }
-};
-
-const deleteProduct = (id) => {
-  const hoi = confirm("Bạn có chắc chắn muốn xóa sản phẩm này không?");
-  if (!hoi) {
-    return; // Nếu người dùng chọn "Cancel", thoát khỏi hàm mà không xóa sản phẩm
-  }
-  const index = products.findIndex(product => product.id === id);
-  if (index !== -1) {
-    products.splice(index, 1);
+    isLoading.value = false
   }
 }
-const addProduct = async () => {
+onMounted(fetchProducts)
+
+const openForm = async (product = null) => {
+  editingProduct.value = product
+  isFormOpen.value = true
+  await nextTick()
+  formRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+const closeForm = () => {
+  isFormOpen.value = false
+  editingProduct.value = null
+}
+
+// Thêm mới -> POST (server tự sinh id). Sửa -> PATCH để giữ các field khác (vd so_luong)
+const saveProduct = async (payload) => {
+  isSaving.value = true
+  const editing = editingProduct.value
   try {
-    /**
-     * them san pham => POST method
-     */
-    const payload = {
-      id: product.id,
-      ten: product.ten,
-      mo_ta: product.mo_ta,
-      hinh_anh: product.hinh_anh,
-      gia: product.gia,
-      ton_kho: product.ton_kho
-    };
-    const response = await apiService.post('products', payload);
-    console.log('Product added:', response.data);
-    alert('Sản phẩm đã được thêm thành công!');
-    fetchProducts(); // Refresh the product list after adding a new product
-    // Clear the form after successful submission
-    Object.assign(product, {
-      id: '',
-      ten: '',
-      mo_ta: '',
-      hinh_anh: '',
-      gia: 0,
-      ton_kho: 0
-    });
+    if (editing) {
+      await apiService.patch(`products/${editing.id}`, payload)
+    } else {
+      await apiService.post('products', payload)
+    }
+    showToast(editing ? `Đã lưu "${payload.ten}".` : `Đã thêm "${payload.ten}".`)
+    closeForm()
+    await fetchProducts()
   } catch (error) {
-    console.error('Error adding product:', error);
+    showToast(getApiErrorMessage(error, 'Không lưu được sản phẩm. Thử lại sau.'), 'error')
+    console.error('Error saving product:', error)
+  } finally {
+    isSaving.value = false
   }
 }
 
-const saveProduct = async () => {
+const deleteProduct = async (id) => {
   try {
-    /**
-     * them san pham => POST method
-     */
-    const payload = {
-      id: product.id,
-      ten: product.ten,
-      mo_ta: product.mo_ta,
-      hinh_anh: product.hinh_anh,
-      gia: product.gia,
-      ton_kho: product.ton_kho
-    };
-    const response = await apiService.put(`products/${product.id}`, payload);
-    console.log('Product updated:', response.data);
-    alert('Sản phẩm đã được cập nhật thành công!');
-    fetchProducts(); // Refresh the product list after updating a product
-    // Clear the form after successful submission
-    Object.assign(product, {
-      id: '',
-      ten: '',
-      mo_ta: '',
-      hinh_anh: '',
-      gia: 0,
-      ton_kho: 0
-    });
+    await apiService.delete(`products/${id}`)
+    products.value = products.value.filter((product) => product.id !== id)
+    showToast('Đã xóa sản phẩm.')
   } catch (error) {
-    console.error('Error updating product:', error);
+    showToast(getApiErrorMessage(error, 'Không xóa được sản phẩm. Thử lại sau.'), 'error')
+    console.error('Error deleting product:', error)
   }
 }
-const editProduct = async (productToEdit) => {
-  Object.assign(product, productToEdit);
+
+const addToCart = async (product) => {
+  addingId.value = product.id
+  const ok = await cartStore.addToCart(product)
+  addingId.value = null
+  showToast(ok ? `Đã thêm "${product.ten}" vào giỏ.` : 'Không thêm được vào giỏ. Thử lại sau.', ok ? 'info' : 'error')
 }
 </script>
 
 <template>
-  <div class="row">
-    <h2>Thêm sản phẩm</h2>
-    {{ product }}
-    <form action="#" method="POST" enctype="multipart/form-data">
-      <div class="mb-3">
-        <label for="productImage" class="form-label">Mã sản phẩm</label>
-        <input class="form-control" v-model="product.id" type="text" id="productImage" name="product_image">
+  <section id="san-pham" class="catalog">
+    <header class="catalog__head">
+      <div>
+        <h2 class="section-title">Sản phẩm</h2>
+        <p v-if="!isLoading && !loadError" class="muted mb-0 num">{{ products.length }} sản phẩm, xếp theo giá giảm dần</p>
       </div>
+      <button v-if="authStore.isAdmin && !isFormOpen" type="button" class="tn-btn tn-btn--outline" @click="openForm()">Thêm sản phẩm</button>
+    </header>
 
-      <div class="mb-3">
-        <label for="productName" class="form-label">Tên sản phẩm</label>
-        <input type="text" class="form-control" id="productName" name="product_name" v-model="product.ten">
-      </div>
-
-      <div class="mb-3">
-        <label for="productDesc" class="form-label">Mô tả sản phẩm</label>
-        <textarea class="form-control" v-model="product.mo_ta" id="productDesc" name="product_desc" rows="3"
-          required></textarea>
-      </div>
-      <div class="mb-3">
-        <label for="productImage" class="form-label">Hình ảnh sản phẩm</label>
-        <input class="form-control" v-model="product.hinh_anh" type="text" id="productImage" name="product_image">
-      </div>
-
-
-      <div class="row g-3 mb-3">
-        <div class="col-md-6">
-          <label for="productPrice" class="form-label">Giá (₫)</label>
-          <input type="number" class="form-control" v-model="product.gia" id="productPrice" name="product_price" min="0"
-            step="1000" required>
-        </div>
-
-        <div class="col-md-6">
-          <label for="productStock" class="form-label">Tồn kho</label>
-          <input type="number" class="form-control" v-model="product.ton_kho" id="productStock" name="product_stock" min="0" required>
-        </div>
-      </div>
-
-      <button type="button" class="btn btn-primary w-100" @click="addProduct">Lưu Sản Phẩm</button>
-       <button type="button" class="btn btn-success w-100 mt-2" @click="saveProduct">cập nhật Sản Phẩm</button>
-    </form>
-    <h2>Danh sách sản phẩm</h2>
-    <div v-show="isLoading" class="spinner-border" role="status">
+    <div v-if="authStore.isAdmin && isFormOpen" ref="formRef" class="catalog__form">
+      <ProductForm :initial="editingProduct" :is-saving="isSaving" @submit="saveProduct" @cancel="closeForm" />
     </div>
-    <div class="col-md-3 mb-3" v-for="product in products" :key="product.id">
-      <div class="card h-100">
-        <img :src="product.hinh_anh" class="card-img-top" alt="Hình ảnh sản phẩm">
-        <div class="card-body">
-         <router-link :to="`/product/${product.id}`">
-            <h5 class="card-title">{{ product.ten }}</h5>
-          </router-link>
-          <p class="card-text">{{ product.mo_ta }}</p>
-          <p class="card-text"><strong>Giá:</strong> {{ product.gia.toLocaleString('vi-VN', {
-            style: 'currency',
-            currency: 'VND'
-          }) }}</p>
-          <p class="card-text">
-            <!-- <span style="color: red;" v-if="product.ton_kho<20">
-                        <strong style="color: red;">Tồn kho:</strong> {{ product.ton_kho}}
-                       </span>
-                        <span v-else>
-                        <strong>Tồn kho:</strong> {{ product.ton_kho}}
-                       </span> -->
-            <strong :class="{ blinksmooth: product.ton_kho < 20 }">Tồn kho: {{ product.ton_kho }} </strong> <br />
-            <button class="btn btn-danger" @click="deleteProduct(product.id)">xóa sản phẩm</button>
-            <button class="btn btn-warning" @click="editProduct(product)">Sửa sản phẩm</button>
 
-          </p>
-        </div>
+    <div v-if="loadError" class="alert-inline" role="alert">
+      <span>{{ loadError }}</span>
+      <button type="button" class="tn-btn tn-btn--outline" @click="fetchProducts">Thử lại</button>
+    </div>
+
+    <div v-else-if="isLoading && products.length === 0" class="catalog__grid" aria-busy="true" aria-label="Đang tải sản phẩm">
+      <div v-for="n in SKELETON_COUNT" :key="n">
+        <div class="skeleton catalog__skel-img"></div>
+        <div class="skeleton catalog__skel-line"></div>
+        <div class="skeleton catalog__skel-line catalog__skel-line--short"></div>
       </div>
     </div>
-  </div>
 
+    <div v-else-if="products.length === 0" class="catalog__empty">
+      <p class="mb-3">Chưa có sản phẩm nào.</p>
+      <button v-if="authStore.isAdmin" type="button" class="tn-btn tn-btn--ink" @click="openForm()">Thêm sản phẩm đầu tiên</button>
+    </div>
+
+    <div v-else class="catalog__grid">
+      <ProductCard
+        v-for="product in products"
+        :key="product.id"
+        :product="product"
+        :is-adding="addingId === product.id"
+        :can-manage="authStore.isAdmin"
+        @add="addToCart"
+        @edit="openForm"
+        @remove="deleteProduct"
+      />
+    </div>
+
+    <Transition name="toast">
+      <div v-if="toast" class="toast-note" :class="{ 'toast-note--error': toast.type === 'error' }" role="status">
+        {{ toast.text }}
+      </div>
+    </Transition>
+  </section>
 </template>
 
 <style scoped>
-.blinksmooth {
-  /* Tên hiệu ứng | Thời gian 1 chu kỳ | Kiểu chuyển động | Lặp vô hạn */
-  color: red;
-  animation: pulse 1.5s ease-in-out infinite alternate;
+.catalog { scroll-margin-top: 96px; }
+.catalog__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.catalog__form { margin-bottom: 40px; scroll-margin-top: 96px; }
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 40px 24px;
+}
+.catalog__skel-img { aspect-ratio: 4 / 5; border-radius: var(--r-lg); }
+.catalog__skel-line { height: 14px; margin-top: 14px; }
+.catalog__skel-line--short { width: 40%; }
+
+.catalog__empty {
+  padding: 56px 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+  text-align: center;
+  color: var(--ink-2);
 }
 
-@keyframes pulse {
-  from {
-    transform: scale(1.8);
-    opacity: 1;
-  }
-
-  to {
-    transform: scale(1.5);
-    opacity: 0.1;
-  }
+@media (max-width: 575.98px) {
+  .catalog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
 }
 </style>

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { Service, isItem } from "json-server/lib/service.js";
 import { parseWhere } from "json-server/lib/parse-where.js";
 import { db } from "./db.js";
+import { requireAuth, requireRole } from "./auth/middleware.js";
 
 /**
  * REST API cho dữ liệu cũ trong db.json, giữ nguyên cú pháp + format response của json-server v1:
@@ -9,14 +10,18 @@ import { db } from "./db.js";
  *   GET/PUT/PATCH/DELETE /products/:id, POST /products
  *
  * Chỉ các collection trong allowlist mới được public — KHÔNG BAO GIỜ thêm "users"
- * (chứa passwordHash, và POST /users sẽ cho tự tạo admin).
+ * (chứa passwordHash, và POST /users sẽ cho tự tạo admin), "orders" hay "payments"
+ * (dữ liệu thanh toán, chỉ đi qua /api/orders và /webhooks/sepay).
  */
-const DEFAULT_COLLECTIONS = ["products"];
+const DEFAULT_COLLECTIONS = ["products", "carts"];
+const NEVER_PUBLIC = new Set(["users", "orders", "payments"]);
+// Ghi (POST/PUT/PATCH/DELETE) các collection này cần admin. Giá sản phẩm quyết định số tiền thanh toán.
+const ADMIN_WRITE_COLLECTIONS = new Set(["products"]);
 const ALLOWED = new Set(
     (process.env.PUBLIC_COLLECTIONS || DEFAULT_COLLECTIONS.join(","))
         .split(",")
         .map((s) => s.trim())
-        .filter((s) => s && s !== "users" && !s.startsWith("$")),
+        .filter((s) => s && !NEVER_PUBLIC.has(s) && !s.startsWith("$")),
 );
 const RESERVED_QUERY_KEYS = new Set(["_sort", "_page", "_per_page", "_embed", "_where"]);
 
@@ -65,6 +70,11 @@ function requireObjectBody(req, res, next) {
     return next();
 }
 
+function protectWrite(req, res, next) {
+    if (!ADMIN_WRITE_COLLECTIONS.has(req.params.name)) return next();
+    return requireAuth(req, res, () => requireRole("admin")(req, res, next));
+}
+
 const asyncRoute = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 export const resourceRouter = Router();
@@ -79,23 +89,27 @@ resourceRouter.get("/:name/:id", (req, res) => {
 
 resourceRouter.post(
     "/:name",
+    protectWrite,
     requireObjectBody,
     asyncRoute(async (req, res) => send(res, await service.create(req.params.name, req.body), 201)),
 );
 
 resourceRouter.put(
     "/:name/:id",
+    protectWrite,
     requireObjectBody,
     asyncRoute(async (req, res) => send(res, await service.updateById(req.params.name, req.params.id, req.body))),
 );
 
 resourceRouter.patch(
     "/:name/:id",
+    protectWrite,
     requireObjectBody,
     asyncRoute(async (req, res) => send(res, await service.patchById(req.params.name, req.params.id, req.body))),
 );
 
 resourceRouter.delete(
     "/:name/:id",
+    protectWrite,
     asyncRoute(async (req, res) => send(res, await service.destroyById(req.params.name, req.params.id, req.query._dependent))),
 );

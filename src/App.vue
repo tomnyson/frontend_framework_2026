@@ -2,21 +2,28 @@
 import { ref, computed } from 'vue';
 import ListProduct from './components/ProductList.vue';
 import ProductListAPI from './components/ProductListAPI.vue';
+import { useCartStore } from './store/store.js';
+import { useAuthStore } from './store/auth.js';
+
+// Tải giỏ hàng 1 lần khi mở app để badge số lượng hiển thị đúng
+const cartStore = useCartStore();
+cartStore.fetchCart();
+const authStore = useAuthStore();
 const name = ref('');
 const email = ref('');
 const ktemail = ref(true);
-const toan = ref (0);
-const ly = ref (0);
-const hoa = ref (0);
+const toan = ref(0);
+const ly = ref(0);
+const hoa = ref(0);
 const hinh = ref('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6dvRhsiLCzySTyky6kTqqScDi4pWzLjDZsKsjcXP6hMZ0aQ690gv6bkw&s=10');
 //buoi: https://img.magnific.com/premium-photo/sad-person-sitting-alone-feeling-depressed-lonely_53419-21859.jpg?semt=ais_hybrid&w=740&q=80
 // const dtb = (toan.value + ly.value + hoa.value) / 3;
 const dtb = computed(() => (Number(toan.value) + Number(ly.value) + Number(hoa.value)) / 3);
 const doihinhVUI = () => {
-    hinh.value = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6dvRhsiLCzySTyky6kTqqScDi4pWzLjDZsKsjcXP6hMZ0aQ690gv6bkw&s=10';
+  hinh.value = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6dvRhsiLCzySTyky6kTqqScDi4pWzLjDZsKsjcXP6hMZ0aQ690gv6bkw&s=10';
 };
 const doihinhBUON = () => {
-    hinh.value = 'https://img.magnific.com/premium-photo/sad-person-sitting-alone-feeling-depressed-lonely_53419-21859.jpg?semt=ais_hybrid&w=740&q=80';
+  hinh.value = 'https://img.magnific.com/premium-photo/sad-person-sitting-alone-feeling-depressed-lonely_53419-21859.jpg?semt=ais_hybrid&w=740&q=80';
 };
 
 function isValidEmail(email) {
@@ -34,13 +41,25 @@ const chageEmail = (event) => {
 </script>
 
 <template>
-  <div class="container">
-    <router-link to="/">Home</router-link> <br />
-    <router-link to="/collection">Collection</router-link> <br />
-
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <router-link to="/" class="brand">Tiệm Nhỏ<span class="brand__dot">.</span></router-link>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <router-link to="/">Trang chủ</router-link>
+        <router-link to="/collection">Bộ sưu tập</router-link>
+        <router-link v-if="authStore.isLoggedIn" to="/profile">{{ authStore.displayName }}</router-link>
+        <router-link v-else to="/login">Đăng nhập</router-link>
+      </nav>
+      <router-link to="/cart" class="cart-pill" :aria-label="`Giỏ hàng, ${cartStore.totalQuantity} sản phẩm`">
+        Giỏ hàng <span class="cart-pill__count">{{ cartStore.totalQuantity }}</span>
+      </router-link>
+    </div>
+  </header>
+  <main id="main" class="container py-4 py-md-5">
     <router-view></router-view>
-  <!-- <ProductListAPI /> -->
-   <!-- <div class="toan-ly-hoa">
+    <!-- <ProductListAPI /> -->
+    <!-- <div class="toan-ly-hoa">
 <div class="toan">
         <label for="toan">toan:</label>
         <input type="text" id="toan" name="toan" v-model="toan" required placeholder="Nhập tên của bạn">
@@ -80,11 +99,11 @@ const chageEmail = (event) => {
     <p> Name: {{ name }}</p>
     <p> Email: {{ email }}</p>
     <p> Note: {{ note }}</p> -->
-  <!-- </div>
+    <!-- </div>
    <img :src="hinh" alt="Hình ảnh" width="300" height="300">
   <button type="submit" @click="doihinhVUI">Vui</button>
   <button type="submit" @click="doihinhBUON">Buon</button> -->
-  </div> 
+  </main>
 </template>
 
 <style scoped>

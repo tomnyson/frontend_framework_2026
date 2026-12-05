@@ -1,0 +1,189 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - link "Bỏ qua tới nội dung" [ref=f3e3] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - link "Tiệm Nhỏ." [ref=f3e6] [cursor=pointer]:
+          - /url: /
+        - navigation "Điều hướng chính" [ref=f3e7]:
+          - link "Trang chủ" [ref=f3e8] [cursor=pointer]:
+            - /url: /
+          - link "Bộ sưu tập" [ref=f3e9] [cursor=pointer]:
+            - /url: /collection
+          - link "Đăng nhập" [ref=f3e10] [cursor=pointer]:
+            - /url: /login
+        - link "Giỏ hàng, 9 sản phẩm" [ref=f3e11] [cursor=pointer]:
+          - /url: /cart
+          - text: Giỏ hàng
+          - generic [ref=f3e12]: "9"
+    - main [ref=f3e13]:
+      - generic [ref=f3e14]:
+        - generic [ref=f3e15]:
+          - paragraph [ref=f3e16]: Đồ dùng hằng ngày, chọn lọc kỹ
+          - heading "Đồ tốt dùng lâu, giá ghi rõ ràng." [level=1] [ref=f3e17]: Đồ tốt dùng lâu,giá ghi rõ ràng.
+          - paragraph [ref=f3e18]:
+            - text: Điện thoại, phụ kiện và vật dụng cho mỗi ngày. Đơn từ
+            - strong [ref=f3e19]: 500.000 ₫
+            - text: được miễn phí giao hàng.
+          - generic [ref=f3e20]:
+            - button "Xem sản phẩm" [ref=f3e21] [cursor=pointer]
+            - link "Mở giỏ hàng" [ref=f3e22] [cursor=pointer]:
+              - /url: /cart
+        - generic [ref=f3e24]:
+          - generic [ref=f3e25]: Miễn phí giao hàng
+          - strong [ref=f3e26]: từ 500.000 ₫
+      - generic [ref=f3e27]:
+        - generic [ref=f3e28]:
+          - generic [ref=f3e29]:
+            - heading "Sản phẩm" [level=2] [ref=f3e30]
+            - paragraph [ref=f3e31]: 11 sản phẩm, xếp theo giá giảm dần
+          - button "Thêm sản phẩm" [ref=f3e32] [cursor=pointer]
+        - generic [ref=f3e33]:
+          - article [ref=f3e34]:
+            - link [ref=f3e35] [cursor=pointer]:
+              - /url: /product/yVQBNGD_kmM
+              - img "iphone" [ref=f3e36]
+            - generic [ref=f3e37]:
+              - link "iphone" [ref=f3e38] [cursor=pointer]:
+                - /url: /product/yVQBNGD_kmM
+              - paragraph [ref=f3e39]: iPhone Duo gây ấn tượng với thiết kế màn hình gập độc đáo, mang đến không gian hiển thị rộng rãi khi mở máy. Với bộ hình nền được thiết kế phù hợp cho từng màn hình, người dùng có thể tạo diện mạo mới mẻ và đồng nhất cho thiết bị.
+              - paragraph [ref=f3e40]: 25.000.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e41] [cursor=pointer]
+              - generic [ref=f3e42]:
+                - button "Sửa" [ref=f3e43] [cursor=pointer]
+                - button "Xóa" [ref=f3e44] [cursor=pointer]
+          - article [ref=f3e45]:
+            - link [ref=f3e46] [cursor=pointer]:
+              - /url: /product/SP001
+              - img "Điện Thoại Thông Minh X1" [ref=f3e47]
+            - generic [ref=f3e48]:
+              - link "Điện Thoại Thông Minh X1" [ref=f3e49] [cursor=pointer]:
+                - /url: /product/SP001
+              - paragraph [ref=f3e50]: Màn hình OLED 6.5 inch, camera 64MP, pin 5000mAh sạc siêu tốc.
+              - paragraph [ref=f3e51]: 12.500.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e52] [cursor=pointer]
+              - generic [ref=f3e53]:
+                - button "Sửa" [ref=f3e54] [cursor=pointer]
+                - button "Xóa" [ref=f3e55] [cursor=pointer]
+          - article [ref=f3e56]:
+            - link [ref=f3e57] [cursor=pointer]:
+              - /url: /product/SP005
+              - img "Đồng Hồ Thông Minh Sport Fit" [ref=f3e58]
+            - generic [ref=f3e59]:
+              - link "Đồng Hồ Thông Minh Sport Fit" [ref=f3e60] [cursor=pointer]:
+                - /url: /product/SP005
+              - paragraph [ref=f3e61]: Đo nhịp tim, nồng độ oxy trong máu SpO2, theo dõi giấc ngủ, chống nước 5ATM.
+              - paragraph [ref=f3e62]: 1.200.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e63] [cursor=pointer]
+              - generic [ref=f3e64]:
+                - button "Sửa" [ref=f3e65] [cursor=pointer]
+                - button "Xóa" [ref=f3e66] [cursor=pointer]
+          - article [ref=f3e67]:
+            - link "Bàn Phím Cơ Gaming RGB Chỉ còn 15" [ref=f3e68] [cursor=pointer]:
+              - /url: /product/SP007
+              - img "Bàn Phím Cơ Gaming RGB" [ref=f3e69]
+              - generic [ref=f3e70]: Chỉ còn 15
+            - generic [ref=f3e71]:
+              - link "Bàn Phím Cơ Gaming RGB" [ref=f3e72] [cursor=pointer]:
+                - /url: /product/SP007
+              - paragraph [ref=f3e73]: Switch Blue cơ học, đèn LED RGB 16.8 triệu màu, tuổi thọ 50 triệu lần nhấn.
+              - paragraph [ref=f3e74]: 950.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e75] [cursor=pointer]
+              - generic [ref=f3e76]:
+                - button "Sửa" [ref=f3e77] [cursor=pointer]
+                - button "Xóa" [ref=f3e78] [cursor=pointer]
+          - article [ref=f3e79]:
+            - link [ref=f3e80] [cursor=pointer]:
+              - /url: /product/SP002
+              - img "Tai Nghe Bluetooth Không Dây Pro" [ref=f3e81]
+            - generic [ref=f3e82]:
+              - link "Tai Nghe Bluetooth Không Dây Pro" [ref=f3e83] [cursor=pointer]:
+                - /url: /product/SP002
+              - paragraph [ref=f3e84]: Chống ồn chủ động ANC, âm bass sâu, pin sử dụng liên tục 8 giờ.
+              - paragraph [ref=f3e85]: 850.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e86] [cursor=pointer]
+              - generic [ref=f3e87]:
+                - button "Sửa" [ref=f3e88] [cursor=pointer]
+                - button "Xóa" [ref=f3e89] [cursor=pointer]
+          - article [ref=f3e90]:
+            - link [ref=f3e91] [cursor=pointer]:
+              - /url: /product/SP004
+              - img "Giày Thể Thao Nam Siêu Nhẹ" [ref=f3e92]
+            - generic [ref=f3e93]:
+              - link "Giày Thể Thao Nam Siêu Nhẹ" [ref=f3e94] [cursor=pointer]:
+                - /url: /product/SP004
+              - paragraph [ref=f3e95]: Đế EVA siêu nhẹ, mặt lưới thoáng khí, thích hợp chạy bộ và tập gym.
+              - paragraph [ref=f3e96]: 650.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e97] [cursor=pointer]
+              - generic [ref=f3e98]:
+                - button "Sửa" [ref=f3e99] [cursor=pointer]
+                - button "Xóa" [ref=f3e100] [cursor=pointer]
+          - article [ref=f3e101]:
+            - link [ref=f3e102] [cursor=pointer]:
+              - /url: /product/SP003
+              - img "Balo Du Lịch Chống Nước" [ref=f3e103]
+            - generic [ref=f3e104]:
+              - link "Balo Du Lịch Chống Nước" [ref=f3e105] [cursor=pointer]:
+                - /url: /product/SP003
+              - paragraph [ref=f3e106]: Chất liệu vải Oxford chống thấm nước, dung tích 35L, nhiều ngăn tiện lợi.
+              - paragraph [ref=f3e107]: 450.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e108] [cursor=pointer]
+              - generic [ref=f3e109]:
+                - button "Sửa" [ref=f3e110] [cursor=pointer]
+                - button "Xóa" [ref=f3e111] [cursor=pointer]
+          - article [ref=f3e112]:
+            - link [ref=f3e113] [cursor=pointer]:
+              - /url: /product/SP006
+              - img "Sạc Dự Phòng 20000mAh" [ref=f3e114]
+            - generic [ref=f3e115]:
+              - link "Sạc Dự Phòng 20000mAh" [ref=f3e116] [cursor=pointer]:
+                - /url: /product/SP006
+              - paragraph [ref=f3e117]: Hỗ trợ sạc nhanh 20W, tích hợp 2 cổng USB và 1 cổng Type-C.
+              - paragraph [ref=f3e118]: 350.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e119] [cursor=pointer]
+              - generic [ref=f3e120]:
+                - button "Sửa" [ref=f3e121] [cursor=pointer]
+                - button "Xóa" [ref=f3e122] [cursor=pointer]
+          - article [ref=f3e123]:
+            - link [ref=f3e124] [cursor=pointer]:
+              - /url: /product/SP010
+              - img "Bình Giữ Nhiệt Inox 304 500ml" [ref=f3e125]
+            - generic [ref=f3e126]:
+              - link "Bình Giữ Nhiệt Inox 304 500ml" [ref=f3e127] [cursor=pointer]:
+                - /url: /product/SP010
+              - paragraph [ref=f3e128]: Giữ nóng 8 tiếng, giữ lạnh 12 tiếng, chất liệu an toàn không gỉ sét.
+              - paragraph [ref=f3e129]: 180.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e130] [cursor=pointer]
+              - generic [ref=f3e131]:
+                - button "Sửa" [ref=f3e132] [cursor=pointer]
+                - button "Xóa" [ref=f3e133] [cursor=pointer]
+          - article [ref=f3e134]:
+            - link [ref=f3e135] [cursor=pointer]:
+              - /url: /product/SP008
+              - img "Chuột Không Dây Silent" [ref=f3e136]
+            - generic [ref=f3e137]:
+              - link "Chuột Không Dây Silent" [ref=f3e138] [cursor=pointer]:
+                - /url: /product/SP008
+              - paragraph [ref=f3e139]: Thiết kế công thái học, nút click chống ồn, kết nối receiver USB 2.4GHz.
+              - paragraph [ref=f3e140]: 150.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e141] [cursor=pointer]
+              - generic [ref=f3e142]:
+                - button "Sửa" [ref=f3e143] [cursor=pointer]
+                - button "Xóa" [ref=f3e144] [cursor=pointer]
+          - article [ref=f3e145]:
+            - link [ref=f3e146] [cursor=pointer]:
+              - /url: /product/SP009
+              - img "Áo Thun Cotton Nam Cổ Tròn" [ref=f3e147]
+            - generic [ref=f3e148]:
+              - link "Áo Thun Cotton Nam Cổ Tròn" [ref=f3e149] [cursor=pointer]:
+                - /url: /product/SP009
+              - paragraph [ref=f3e150]: 100% cotton co giãn 4 chiều, thấm hút mồ hôi tốt, form chuẩn châu Á.
+              - paragraph [ref=f3e151]: 120.000 ₫
+              - button "Thêm vào giỏ" [ref=f3e152] [cursor=pointer]
+              - generic [ref=f3e153]:
+                - button "Sửa" [ref=f3e154] [cursor=pointer]
+                - button "Xóa" [ref=f3e155] [cursor=pointer]
+  - generic [ref=f3e156]:
+    - generic "Toggle devtools panel" [ref=f3e157] [cursor=pointer]
+    - generic "Toggle Component Inspector" [ref=f3e163] [cursor=pointer]
