@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đánh giá sản phẩm — Aura Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeInDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-down': 'fadeInDown 0.35s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-8 px-4 sm:px-6 selection:bg-slate-900 selection:text-white">
+
+    <!-- ==================== CONTAINER CHÍNH (FORM + DANH SÁCH) ==================== -->
+    <main class="w-full max-w-2xl mx-auto space-y-6">
+        
+        <!-- PHẦN 1: THẺ FORM ĐÁNH GIÁ SẢN PHẨM -->
+        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 p-6 sm:p-8 transition-all">
+            <!-- Thông tin sản phẩm gọn gàng -->
+            <div class="flex items-center gap-3.5 pb-5 border-b border-slate-100">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" 
+                     alt="Tai nghe không dây Aura ANC Pro"
+                     onerror="this.src='https://placehold.co/120x120/f1f5f9/0f172a?text=AURA'"
+                     class="w-14 h-14 rounded-2xl object-cover bg-slate-100 shrink-0 border border-slate-200/60">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Đánh giá sản phẩm</span>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mt-0.5">
+                        Tai nghe không dây Aura ANC Pro
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Thông báo lỗi Validation (ẩn mặc định) -->
+            <div id="error-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-center gap-2.5">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-rose-600"></i>
+                <span id="error-message">Vui lòng điền đầy đủ thông tin bắt buộc.</span>
+            </div>
+
+            <!-- Thông báo gửi thành công nhỏ gọn (ẩn mặc định) -->
+            <div id="success-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center justify-between gap-2.5 animate-fade-in-down">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 text-emerald-600"></i>
+                    <span>Cảm ơn bạn! Đánh giá đã được thêm vào danh sách bên dưới.</span>
+                </div>
+                <button type="button" id="close-success-btn" class="text-emerald-600 hover:text-emerald-800 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Form nhập liệu -->
+            <form id="review-form" class="mt-6 space-y-5" novalidate>
+                
+                <!-- Hệ thống chọn 1-5 sao tương tác -->
+                <div class="bg-slate-50/80 rounded-2xl p-4 border border-slate-100 text-center">
+                    <label class="block text-xs font-medium text-slate-500 mb-2">
+                        Mức độ hài lòng của bạn <span class="text-rose-500">*</span>
+                    </label>
+                    <div id="star-container" class="flex items-center justify-center gap-1.5 sm:gap-2" role="radiogroup" aria-label="Đánh giá sao">
+                        <button type="button" data-value="1" class="star-btn p-1.5 rounded-xl text-slate-300 hover:scale-110 transition-all focus:outline-none" aria-label="1 sao">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-value="2" class="star-btn p-1.5 rounded-xl text-slate-300 hover:scale-110 transition-all focus:outline-none" aria-label="2 sao">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-value="3" class="star-btn p-1.5 rounded-xl text-slate-300 hover:scale-110 transition-all focus:outline-none" aria-label="3 sao">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-value="4" class="star-btn p-1.5 rounded-xl text-slate-300 hover:scale-110 transition-all focus:outline-none" aria-label="4 sao">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button type="button" data-value="5" class="star-btn p-1.5 rounded-xl text-slate-300 hover:scale-110 transition-all focus:outline-none" aria-label="5 sao">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                    </div>
+                    <p id="rating-label" class="mt-2 text-xs font-semibold text-slate-400 h-4 transition-colors">
+                        Chạm vào ngôi sao để chọn mức đánh giá
+                    </p>
+                </div>
+
+                <!-- Chọn nhanh thẻ ưu điểm -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-2">
+                        Điểm bạn thích nhất (tùy chọn)
+                    </label>
+                    <div id="tag-container" class="flex flex-wrap gap-2">
+                        <button type="button" data-tag="Chất âm hay" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all">
+                            Chất âm hay
+                        </button>
+                        <button type="button" data-tag="Pin trâu" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all">
+                            Pin trâu
+                        </button>
+                        <button type="button" data-tag="Đeo êm tai" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all">
+                            Đeo êm tai
+                        </button>
+                        <button type="button" data-tag="Chống ồn tốt" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all">
+                            Chống ồn tốt
+                        </button>
+                        <button type="button" data-tag="Giao hàng nhanh" class="tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all">
+                            Giao hàng nhanh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hàng 2 cột trên màn hình lớn: Họ tên & Tiêu đề ngắn -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reviewer-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Họ và tên của bạn <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="reviewer-name" placeholder="Ví dụ: Nguyễn Minh Quân" 
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all">
+                    </div>
+
+                    <div>
+                        <label for="review-title" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Tiêu đề ngắn gọn <span class="text-slate-400 font-normal">(tùy chọn)</span>
+                        </label>
+                        <input type="text" id="review-title" placeholder="Tóm tắt trải nghiệm..." 
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all">
+                    </div>
+                </div>
+
+                <!-- Nội dung nhận xét chi tiết -->
+                <div>
+                    <label for="review-content" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Nhận xét chi tiết <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="review-content" rows="3" placeholder="Chia sẻ cảm nhận thực tế về chất lượng âm thanh, độ hoàn thiện hoặc thời lượng pin..." 
+                              class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Nút Gửi đánh giá -->
+                <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm shadow-lg shadow-slate-900/15 hover:shadow-blue-600/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    <span>Gửi đánh giá</span>
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- PHẦN 2: DANH SÁCH ĐÁNH GIÁ TỪ KHÁCH HÀNG -->
+        <section id="reviews-section" class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 p-6 sm:p-8">
+            <!-- Header thống kê tổng quan -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Đánh giá từ khách hàng</h2>
+                        <span id="total-reviews-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">3</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">Phản hồi thực tế từ người dùng đã trải nghiệm sản phẩm</p>
+                </div>
+
+                <!-- Điểm trung bình -->
+                <div class="flex items-center gap-3 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-100 self-start sm:self-auto">
+                    <span id="average-rating-score" class="text-2xl font-bold text-slate-900 leading-none">4.7</span>
+                    <div>
+                        <div id="average-rating-stars" class="flex items-center gap-0.5 text-amber-400">
+                            <!-- Sao trung bình render bằng JS -->
+                        </div>
+                        <span id="average-rating-count" class="text-[11px] font-medium text-slate-500 block mt-0.5">Dựa trên 3 đánh giá</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh lọc nhanh theo số sao & Nút đặt lại mẫu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-slate-100">
+                <div id="filter-container" class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-all">
+                        Tất cả
+                    </button>
+                    <button type="button" data-filter="5" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                        5 sao
+                    </button>
+                    <button type="button" data-filter="4" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                        4 sao
+                    </button>
+                    <button type="button" data-filter="3" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                        3 sao
+                    </button>
+                    <button type="button" data-filter="low" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                        1–2 sao
+                    </button>
+                </div>
+
+                <button type="button" id="reset-demo-btn" title="Khôi phục danh sách đánh giá mẫu ban đầu" class="text-xs font-medium text-slate-400 hover:text-slate-700 flex items-center gap-1 transition-colors">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Đặt lại mẫu</span>
+                </button>
+            </div>
+
+            <!-- Danh sách các thẻ đánh giá -->
+            <div id="reviews-list" class="mt-5 space-y-4">
+                <!-- Các đánh giá sẽ được render động tại đây -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== LOGIC JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            const STORAGE_KEY = 'aura_product_reviews_v1';
+
+            // Dữ liệu đánh giá mẫu thực tế ban đầu
+            const defaultReviews = [
+                {
+                    id: 'rev-1',
+                    name: 'Trần Minh Anh',
+                    rating: 5,
+                    title: 'Chống ồn xuất sắc, đeo cả ngày không đau tai',
+                    content: 'Mình dùng làm việc ở quán cà phê mỗi ngày, bật chống ồn chủ động lên là gần như tách biệt hẳn tiếng ồn xung quanh. Đệm tai mềm, pin dùng cả tuần mới phải sạc lại.',
+                    tags: ['Chống ồn tốt', 'Đeo êm tai', 'Pin trâu'],
+                    timeText: '2 ngày trước',
+                    verified: true,
+                    isNew: false
+                },
+                {
+                    id: 'rev-2',
+                    name: 'Lê Hoàng Nam',
+                    rating: 5,
+                    title: 'Chất âm cân bằng, bass sâu vừa đủ',
+                    content: 'Nghe nhạc acoustic lẫn EDM đều rất ổn áp trong tầm giá. Kết nối đa điểm giữa laptop và điện thoại chuyển đổi cực kỳ mượt mà.',
+                    tags: ['Chất âm hay', 'Giao hàng nhanh'],
+                    timeText: '5 ngày trước',
+                    verified: true,
+                    isNew: false
+                },
+                {
+                    id: 'rev-3',
+                    name: 'Phạm Thảo Vy',
+                    rating: 4,
+                    title: 'Thiết kế tối giản đẹp, hộp đựng chắc chắn',
+                    content: 'Tai nghe hoàn thiện tinh tế, cầm rất đầm tay. Điểm trừ nhỏ là lúc mới mở hộp hơi ôm đầu một chút, dùng khoảng 2 hôm thì giãn ra vừa vặn và êm ái hơn.',
+                    tags: ['Đeo êm tai'],
+                    timeText: '1 tuần trước',
+                    verified: true,
+                    isNew: false
+                }
+            ];
+
+            // Bảng màu avatar theo chữ cái đầu
+            const avatarColors = [
+                'bg-blue-100 text-blue-700 border-blue-200',
+                'bg-emerald-100 text-emerald-700 border-emerald-200',
+                'bg-violet-100 text-violet-700 border-violet-200',
+                'bg-amber-100 text-amber-700 border-amber-200',
+                'bg-rose-100 text-rose-700 border-rose-200',
+                'bg-cyan-100 text-cyan-700 border-cyan-200'
+            ];
+
+            // Nhãn mô tả mức độ hài lòng theo số sao
+            const ratingLabels = {
+                1: { text: '1 sao — Rất tệ', color: 'text-rose-600' },
+                2: { text: '2 sao — Chưa hài lòng', color: 'text-orange-600' },
+                3: { text: '3 sao — Bình thường', color: 'text-amber-600' },
+                4: { text: '4 sao — Hài lòng', color: 'text-emerald-600' },
+                5: { text: '5 sao — Tuyệt vời', color: 'text-blue-600' }
+            };
+
+            // Khởi tạo dữ liệu từ localStorage hoặc dùng dữ liệu mẫu
+            function loadReviews() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            return parsed.map(item => ({ ...item, isNew: false }));
+                        }
+                    }
+                } catch (err) {
+                    console.error('Lỗi đọc localStorage:', err);
+                }
+                return [...defaultReviews];
+            }
+
+            function saveReviews(list) {
+                try {
+                    const cleanList = list.map(({ isNew, ...rest }) => rest);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
+                } catch (err) {
+                    console.error('Lỗi lưu localStorage:', err);
+                }
+            }
+
+            // Trạng thái ứng dụng
+            let reviews = loadReviews();
+            let selectedRating = 0;
+            let selectedTags = new Set();
+            let currentFilter = 'all';
+
+            // Các phần tử DOM
+            const starButtons = document.querySelectorAll('.star-btn');
+            const ratingLabelEl = document.getElementById('rating-label');
+            const tagButtons = document.querySelectorAll('.tag-btn');
+            const reviewForm = document.getElementById('review-form');
+            const errorBanner = document.getElementById('error-banner');
+            const errorMessage = document.getElementById('error-message');
+            const successBanner = document.getElementById('success-banner');
+            const reviewsListEl = document.getElementById('reviews-list');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            // Hàm thoát ký tự HTML để chống XSS
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // Lấy chữ cái đầu của tên để tạo Avatar
+            function getInitials(name) {
+                const parts = name.trim().split(/\s+/);
+                if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+
+            function getAvatarColor(name) {
+                let hash = 0;
+                for (let i = 0; i < name.length; i++) {
+                    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                return avatarColors[Math.abs(hash) % avatarColors.length];
+            }
+
+            // Render SVG ngôi sao
+            function renderStarsHTML(rating, sizeClass = 'w-4 h-4') {
+                return Array.from({ length: 5 }, (_, idx) => `
+                    <svg class="${sizeClass} fill-current ${idx < rating ? 'text-amber-400' : 'text-slate-200'}" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                `).join('');
+            }
+
+            // Cập nhật thống kê điểm trung bình & tổng số đánh giá
+            function updateSummaryStats() {
+                const total = reviews.length;
+                const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+                const avg = total > 0 ? (sum / total).toFixed(1) : '0.0';
+                const roundedStars = total > 0 ? Math.round(sum / total) : 0;
+
+                document.getElementById('total-reviews-badge').textContent = total;
+                document.getElementById('average-rating-score').textContent = avg;
+                document.getElementById('average-rating-stars').innerHTML = renderStarsHTML(roundedStars, 'w-3.5 h-3.5');
+                document.getElementById('average-rating-count').textContent = `Dựa trên ${total} đánh giá`;
+            }
+
+            // Render danh sách đánh giá theo bộ lọc hiện tại
+            function renderReviewsList() {
+                updateSummaryStats();
+
+                const filtered = reviews.filter(r => {
+                    if (currentFilter === 'all') return true;
+                    if (currentFilter === 'low') return r.rating <= 2;
+                    return r.rating === parseInt(currentFilter, 10);
+                });
+
+                if (filtered.length === 0) {
+                    reviewsListEl.innerHTML = `
+                        <div class="py-10 px-4 text-center rounded-2xl bg-slate-50/80 border border-dashed border-slate-200">
+                            <p class="text-sm font-medium text-slate-600">Chưa có đánh giá nào ở mức sao này</p>
+                            <p class="text-xs text-slate-400 mt-1">Hãy chọn "Tất cả" để xem toàn bộ nhận xét từ khách hàng.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                reviewsListEl.innerHTML = filtered.map(review => {
+                    const initials = escapeHTML(getInitials(review.name));
+                    const colorClass = getAvatarColor(review.name);
+                    const safeName = escapeHTML(review.name);
+                    const safeTitle = review.title ? escapeHTML(review.title) : '';
+                    const safeContent = escapeHTML(review.content);
+                    const safeTime = escapeHTML(review.timeText);
+
+                    const tagsHTML = (review.tags && review.tags.length > 0)
+                        ? `<div class="flex flex-wrap gap-1.5 mt-3">
+                            ${review.tags.map(tag => `
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-blue-50/80 text-blue-700 border border-blue-100">
+                                    ${escapeHTML(tag)}
+                                </span>
+                            `).join('')}
+                           </div>`
+                        : '';
+
+                    return `
+                        <article class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 hover:bg-slate-50 border ${review.isNew ? 'border-blue-300 ring-2 ring-blue-600/10 animate-fade-in-down' : 'border-slate-200/60'} transition-all">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl border ${colorClass} font-bold text-xs flex items-center justify-center shrink-0">
+                                        ${initials}
+                                    </div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h3 class="text-sm font-bold text-slate-900">${safeName}</h3>
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                Đã mua hàng
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <div class="flex items-center gap-0.5">
+                                                ${renderStarsHTML(review.rating, 'w-3.5 h-3.5')}
+                                            </div>
+                                            <span class="text-slate-300">•</span>
+                                            <span class="text-xs text-slate-400">${safeTime}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                ${safeTitle ? `<h4 class="text-sm font-semibold text-slate-800 mb-1">${safeTitle}</h4>` : ''}
+                                <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${safeContent}</p>
+                            </div>
+                            ${tagsHTML}
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // Hàm cập nhật hiển thị màu sắc ngôi sao trên Form
+            function updateStarsVisual(activeCount) {
+                starButtons.forEach(btn => {
+                    const val = parseInt(btn.dataset.value, 10);
+                    if (val <= activeCount) {
+                        btn.classList.remove('text-slate-300');
+                        btn.classList.add('text-amber-400');
+                    } else {
+                        btn.classList.remove('text-amber-400');
+                        btn.classList.add('text-slate-300');
+                    }
+                });
+
+                if (activeCount > 0 && ratingLabels[activeCount]) {
+                    ratingLabelEl.textContent = ratingLabels[activeCount].text;
+                    ratingLabelEl.className = `mt-2 text-xs font-semibold h-4 transition-colors ${ratingLabels[activeCount].color}`;
+                } else {
+                    ratingLabelEl.textContent = 'Chạm vào ngôi sao để chọn mức đánh giá';
+                    ratingLabelEl.className = 'mt-2 text-xs font-semibold text-slate-400 h-4 transition-colors';
+                }
+            }
+
+            // Sự kiện Hover và Click cho từng ngôi sao
+            starButtons.forEach(btn => {
+                const val = parseInt(btn.dataset.value, 10);
+
+                btn.addEventListener('mouseenter', () => {
+                    updateStarsVisual(val);
+                });
+
+                btn.addEventListener('click', () => {
+                    selectedRating = val;
+                    updateStarsVisual(selectedRating);
+                    hideError();
+                });
+            });
+
+            document.getElementById('star-container').addEventListener('mouseleave', () => {
+                updateStarsVisual(selectedRating);
+            });
+
+            // Sự kiện chọn / bỏ chọn thẻ ưu điểm
+            tagButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tag = btn.dataset.tag;
+                    if (selectedTags.has(tag)) {
+                        selectedTags.delete(tag);
+                        btn.className = 'tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all';
+                    } else {
+                        selectedTags.add(tag);
+                        btn.className = 'tag-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 transition-all';
+                    }
+                });
+            });
+
+            function showError(msg) {
+                errorMessage.textContent = msg;
+                errorBanner.classList.remove('hidden');
+                successBanner.classList.add('hidden');
+            }
+
+            function hideError() {
+                errorBanner.classList.add('hidden');
+            }
+
+            document.getElementById('close-success-btn').addEventListener('click', () => {
+                successBanner.classList.add('hidden');
+            });
+
+            // Reset form về trạng thái trống sau khi gửi
+            function resetFormInputs() {
+                selectedRating = 0;
+                selectedTags.clear();
+                reviewForm.reset();
+                updateStarsVisual(0);
+
+                tagButtons.forEach(btn => {
+                    btn.className = 'tag-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200/70 transition-all';
+                });
+            }
+
+            // Xử lý gửi Form -> Thêm trực tiếp lên đầu danh sách
+            reviewForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                hideError();
+
+                const nameInput = document.getElementById('reviewer-name').value.trim();
+                const titleInput = document.getElementById('review-title').value.trim();
+                const contentInput = document.getElementById('review-content').value.trim();
+
+                if (selectedRating === 0) {
+                    showError('Vui lòng chọn số sao đánh giá (từ 1 đến 5 sao).');
+                    return;
+                }
+                if (!nameInput) {
+                    showError('Vui lòng nhập họ và tên của bạn.');
+                    document.getElementById('reviewer-name').focus();
+                    return;
+                }
+                if (!contentInput) {
+                    showError('Vui lòng nhập nội dung nhận xét chi tiết.');
+                    document.getElementById('review-content').focus();
+                    return;
+                }
+
+                // Tạo đối tượng đánh giá mới
+                const newReview = {
+                    id: 'rev-' + Date.now(),
+                    name: nameInput,
+                    rating: selectedRating,
+                    title: titleInput,
+                    content: contentInput,
+                    tags: Array.from(selectedTags),
+                    timeText: 'Vừa xong',
+                    verified: true,
+                    isNew: true
+                };
+
+                // Bỏ cờ isNew của các đánh giá cũ và chèn đánh giá mới lên đầu danh sách
+                reviews = [newReview, ...reviews.map(r => ({ ...r, isNew: false }))];
+                saveReviews(reviews);
+
+                // Đưa bộ lọc về "Tất cả" để người dùng thấy ngay đánh giá vừa gửi
+                setActiveFilter('all');
+                renderReviewsList();
+
+                // Reset form & hiển thị thông báo thành công gọn gàng
+                resetFormInputs();
+                successBanner.classList.remove('hidden');
+
+                // Cuộn mượt xuống đầu danh sách đánh giá để người dùng quan sát kết quả
+                document.getElementById('reviews-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // Xử lý bộ lọc theo số sao
+            function setActiveFilter(filterValue) {
+                currentFilter = filterValue;
+                filterButtons.forEach(btn => {
+                    if (btn.dataset.filter === filterValue) {
+                        btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-all';
+                    } else {
+                        btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all';
+                    }
+                });
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveFilter(btn.dataset.filter);
+                    renderReviewsList();
+                });
+            });
+
+            // Nút đặt lại dữ liệu mẫu ban đầu
+            document.getElementById('reset-demo-btn').addEventListener('click', () => {
+                reviews = [...defaultReviews];
+                saveReviews(reviews);
+                setActiveFilter('all');
+                renderReviewsList();
+                successBanner.classList.add('hidden');
+            });
+
+            // Render danh sách lần đầu khi mở trang
+            renderReviewsList();
+        });
+    </script>
+</body>
+</html>
