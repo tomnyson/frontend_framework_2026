@@ -1,0 +1,35 @@
+{
+    "product": {
+        "id": 1,
+        "name": "Tai nghe chống ồn không dây Aura Studio Pro",
+        "variant": "Màu Đen Nhám • Phiên bản 2026",
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80"
+    },
+    "reviews": [
+        {
+            "id": "1",
+            "author": "Nguyễn Minh Khoa",
+            "rating": 5,
+            "tags": [
+                "Chất âm hay",
+                "Pin trâu",
+                "Chống ồn tốt"
+            ],
+            "title": "Chất âm vượt mong đợi trong tầm giá",
+            "comment": "Chống ồn chủ động cực kỳ ấn tượng khi ngồi làm việc ở quán cà phê. Đeo liên tục 3 tiếng vẫn êm tai.",
+            "createdAt": "2026-12-03T08:30:00.000Z"
+        },
+        {
+            "id": "2",
+            "author": "Trần Thảo Vy",
+            "rating": 4,
+            "tags": [
+                "Đeo êm tai",
+                "Thiết kế đẹp"
+            ],
+            "title": "Thiết kế sang trọng, hoàn thiện tỉ mỉ",
+            "comment": "Màu đen nhám rất sạch, ít bám vân tay. Hộp đựng đi kèm chắc chắn.",
+            "createdAt": "2026-12-01T14:15:00.000Z"
+        }
+    ]
+}
